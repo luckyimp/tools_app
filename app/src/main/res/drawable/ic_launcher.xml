@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- 绿色圆角背景 -->
+    <path
+        android:pathData="M8,0L40,0A8,8 0,0 1,48 8L48,40A8,8 0,0 1,40 48L8,48A8,8 0,0 1,0 40L0,8A8,8 0,0 1,8 8Z"
+        android:fillColor="#FF4CAF50" />
+
+    <!-- 扫描框四角 -->
+    <path
+        android:pathData="M11,18L11,13A2,2 0,0 1,13 11L18,11L18,14L14,14L14,18L11,18Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M30,11L35,11A2,2 0,0 1,37 13L37,18L34,18L34,14L30,14L30,11Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M11,30L14,30L14,34L18,34L18,37L13,37A2,2 0,0 1,11 35L11,30Z"
+        android:fillColor="#FFFFFFFF" />
+    <path
+        android:pathData="M34,30L37,30L37,35A2,2 0,0 1,35 37L30,37L30,34L34,34L34,30Z"
+        android:fillColor="#FFFFFFFF" />
+
+    <!-- 中间扫描线 -->
+    <path
+        android:pathData="M14,23.5L34,23.5L34,25.5L14,25.5L14,23.5Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>
