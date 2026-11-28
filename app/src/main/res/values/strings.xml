@@ -1,5 +1,7 @@
 <resources>
-    <string name="app_name">二维码扫描</string>
+    <string name="app_name">工具箱</string>
+
+    <!-- 扫码 -->
     <string name="scan_hint">将二维码放入框内，即可自动识别</string>
     <string name="scan_result">扫描结果</string>
     <string name="copy">一键复制</string>
@@ -8,4 +10,44 @@
     <string name="scan_success">识别成功</string>
     <string name="camera_permission_denied">需要相机权限才能扫描二维码</string>
     <string name="camera_error">相机启动失败：%1$s</string>
+
+    <!-- 工具箱主页 -->
+    <string name="toolbox_title">工具箱</string>
+    <string name="toolbox_subtitle">常用小工具，随开随用</string>
+    <string name="tool_scan">二维码扫描</string>
+    <string name="tool_scan_desc">调用摄像头识别二维码并一键复制</string>
+    <string name="tool_transfer">文件互传</string>
+    <string name="tool_transfer_desc">同一 WiFi 下，手机与电脑互传文件</string>
+    <string name="tool_clipboard">剪贴板转发</string>
+    <string name="tool_clipboard_desc">电脑与手机互相发送文字，打开网页即可看到</string>
+    <string name="icon_scan">Q</string>
+    <string name="icon_transfer">⇄</string>
+    <string name="icon_clipboard">C</string>
+
+    <!-- 文件互传 -->
+    <string name="transfer_title">文件互传</string>
+    <string name="service_off">服务未开启</string>
+    <string name="service_on">服务运行中</string>
+    <string name="access_address">电脑浏览器访问地址</string>
+    <string name="address_placeholder">开启服务后显示</string>
+    <string name="start_service">一键开启 HTTP 服务</string>
+    <string name="stop_service">关闭 HTTP 服务</string>
+    <string name="copy_address">复制地址</string>
+    <string name="service_tip">仅在你手动开启时运行；关闭 App 或杀掉进程后服务自动停止。地址同时显示在通知栏。</string>
+    <string name="folder_title">共享文件夹</string>
+    <string name="folder_not_set">尚未选择文件夹，请先授权「下载」目录</string>
+    <string name="folder_set">已选择：%1$s（上传的文件会直接放在这里）</string>
+    <string name="choose_folder">选择 Download 文件夹</string>
+
+    <!-- 剪贴板 -->
+    <string name="clipboard_title">剪贴板转发</string>
+    <string name="clipboard_hint">电脑与手机互相发送文字，打开网页即可看到</string>
+    <string name="clipboard_empty">暂无收到的内容</string>
+    <string name="copy_to_phone">复制到手机剪贴板</string>
+    <string name="send_to_pc_title">手机 → 电脑</string>
+    <string name="send_to_pc_hint">读取手机剪贴板或直接输入，点发送后电脑网页自动显示</string>
+    <string name="send_text_hint">输入要发到电脑的文字…</string>
+    <string name="read_phone_clipboard">读取手机剪贴板</string>
+    <string name="send_to_pc">发送到电脑</string>
+    <string name="clipboard_tip">内容只保存在内存中，关闭 App 后自动清空</string>
 </resources>
