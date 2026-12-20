@@ -5,6 +5,7 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.VibrationEffect
@@ -31,6 +32,13 @@ import java.util.concurrent.Executors
 
 private const val TAG = "QRScanner"
 
+/** 摄像头帧和相册图片共用同一套识别配置：只认 QR_CODE */
+private fun createQrScanner() = BarcodeScanning.getClient(
+    BarcodeScannerOptions.Builder()
+        .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
+        .build()
+)
+
 class ScannerActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityScannerBinding
@@ -39,6 +47,11 @@ class ScannerActivity : AppCompatActivity() {
     // 结果展示期间暂停识别，避免同一二维码反复触发
     private var resultShowing = false
     private var scannedText = ""
+
+    /** 相册选图：系统图库选择器，无需任何存储权限 */
+    private val pickImage = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        if (uri != null) scanImage(uri)
+    }
 
     private val requestCameraPermission = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -65,11 +78,11 @@ class ScannerActivity : AppCompatActivity() {
             if (scannedText.isNotEmpty()) copyToClipboard(scannedText)
         }
 
-        binding.rescanButton.setOnClickListener {
-            binding.resultCard.visibility = View.GONE
-            binding.hintText.visibility = View.VISIBLE
-            scannedText = ""
-            resultShowing = false
+        binding.rescanButton.setOnClickListener { resetResult() }
+
+        binding.albumButton.setOnClickListener {
+            resetResult()
+            pickImage.launch("image/*")
         }
 
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
@@ -112,6 +125,44 @@ class ScannerActivity : AppCompatActivity() {
                 ).show()
             }
         }, ContextCompat.getMainExecutor(this))
+    }
+
+    private fun resetResult() {
+        binding.resultCard.visibility = View.GONE
+        binding.hintText.visibility = View.VISIBLE
+        scannedText = ""
+        resultShowing = false
+    }
+
+    /** 从相册选中的图片里识别二维码，复用与摄像头相同的识别逻辑 */
+    private fun scanImage(uri: Uri) {
+        // 大图解码放后台线程，避免卡住界面
+        cameraExecutor.execute {
+            try {
+                val image = InputImage.fromFilePath(this, uri)
+                val scanner = createQrScanner()
+                scanner.process(image)
+                    .addOnSuccessListener(ContextCompat.getMainExecutor(this)) { barcodes ->
+                        val text = barcodes.mapNotNull { it.rawValue }
+                            .firstOrNull { it.isNotBlank() }
+                        if (text != null) {
+                            onQrCodeDetected(text)
+                        } else {
+                            Toast.makeText(this, R.string.qr_not_found, Toast.LENGTH_SHORT).show()
+                        }
+                    }
+                    .addOnFailureListener(ContextCompat.getMainExecutor(this)) { e ->
+                        Log.e(TAG, "相册二维码识别失败", e)
+                        Toast.makeText(this, R.string.image_read_error, Toast.LENGTH_SHORT).show()
+                    }
+                    .addOnCompleteListener { scanner.close() }
+            } catch (e: Exception) {
+                Log.e(TAG, "读取相册图片失败", e)
+                runOnUiThread {
+                    Toast.makeText(this, R.string.image_read_error, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
     }
 
     private fun onQrCodeDetected(text: String) {
@@ -162,10 +213,7 @@ class ScannerActivity : AppCompatActivity() {
         private val onResult: (String) -> Unit
     ) : ImageAnalysis.Analyzer {
 
-        private val options = BarcodeScannerOptions.Builder()
-            .setBarcodeFormats(Barcode.FORMAT_QR_CODE)
-            .build()
-        private val scanner = BarcodeScanning.getClient(options)
+        private val scanner = createQrScanner()
 
         override fun analyze(imageProxy: ImageProxy) {
             val mediaImage = imageProxy.image

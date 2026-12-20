@@ -10,6 +10,9 @@
     <string name="scan_success">识别成功</string>
     <string name="camera_permission_denied">需要相机权限才能扫描二维码</string>
     <string name="camera_error">相机启动失败：%1$s</string>
+    <string name="pick_from_album">相册</string>
+    <string name="qr_not_found">图片中未识别到二维码</string>
+    <string name="image_read_error">读取图片失败</string>
 
     <!-- 工具箱主页 -->
     <string name="toolbox_title">工具箱</string>
