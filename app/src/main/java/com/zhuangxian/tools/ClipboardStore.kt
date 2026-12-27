@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

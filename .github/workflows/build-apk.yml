@@ -53,6 +53,6 @@ jobs:
         with:
           name: QRScanner-Debug-APK
           path: |
-            **/app/build/outputs/apk/debug/app-debug.apk
+            **/app/build/outputs/apk/debug/app-tools-debug.apk
             **/build/outputs/apk/debug/*.apk
           if-no-files-found: error

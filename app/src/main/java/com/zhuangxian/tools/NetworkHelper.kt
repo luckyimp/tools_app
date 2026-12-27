@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import android.content.Context
 import android.net.wifi.WifiManager

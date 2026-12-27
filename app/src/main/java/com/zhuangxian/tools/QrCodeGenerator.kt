@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import android.graphics.Bitmap
 import android.graphics.Color

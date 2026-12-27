@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -360,9 +360,9 @@ class HttpTransferService : Service() {
 
     companion object {
         const val PORT = 8080
-        const val ACTION_STOP = "com.toolkit.qrscanner.STOP_TRANSFER"
-        const val ACTION_COPY = "com.toolkit.qrscanner.COPY_ADDRESS"
-        const val ACTION_QR = "com.toolkit.qrscanner.SHOW_QR"
+        const val ACTION_STOP = "com.zhuangxian.tools.STOP_TRANSFER"
+        const val ACTION_COPY = "com.zhuangxian.tools.COPY_ADDRESS"
+        const val ACTION_QR = "com.zhuangxian.tools.SHOW_QR"
         private const val CHANNEL_ID = "transfer_channel"
         private const val NOTIFICATION_ID = 1001
         private const val TAG = "HttpTransferService"

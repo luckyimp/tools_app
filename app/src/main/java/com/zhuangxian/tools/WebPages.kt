@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 /**
  * 生成电脑浏览器访问的网页（纯字符串拼接，无外部依赖）。

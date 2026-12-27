@@ -4,15 +4,20 @@ plugins {
 }
 
 android {
-    namespace = "com.toolkit.qrscanner"
+    namespace = "com.zhuangxian.tools"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.toolkit.qrscanner"
+        applicationId = "com.zhuangxian.tools"
         minSdk = 24
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
+
+        // 只打 64 位原生库，避免 ML Kit 的 .so 打包 4 种 ABI 导致 APK 暴涨
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -24,6 +29,15 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+        }
+    }
+
+    // 自定义 APK 文件名：app-tools-debug.apk / app-tools-release.apk
+    applicationVariants.all {
+        val variantName = name
+        outputs.all {
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl)
+                .outputFileName = "app-tools-$variantName.apk"
         }
     }
 

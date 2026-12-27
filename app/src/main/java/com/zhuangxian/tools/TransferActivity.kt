@@ -1,4 +1,4 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import android.Manifest
 import android.app.AlertDialog
@@ -21,7 +21,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.toolkit.qrscanner.databinding.ActivityTransferBinding
+import com.zhuangxian.tools.databinding.ActivityTransferBinding
 import kotlinx.coroutines.launch
 
 class TransferActivity : AppCompatActivity() {

@@ -1,9 +1,9 @@
-package com.toolkit.qrscanner
+package com.zhuangxian.tools
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.toolkit.qrscanner.databinding.ActivityMainBinding
+import com.zhuangxian.tools.databinding.ActivityMainBinding
 
 /** 工具箱主页：目前提供扫码、文件互传、剪贴板转发三个功能 */
 class MainActivity : AppCompatActivity() {
