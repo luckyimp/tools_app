@@ -41,6 +41,10 @@ class HttpTransferService : Service() {
                 copyAddressToClipboard()
                 return START_NOT_STICKY
             }
+            ACTION_QR -> {
+                showQrActivity()
+                return START_NOT_STICKY
+            }
         }
 
         if (server == null) startTransfer()
@@ -288,7 +292,8 @@ class HttpTransferService : Service() {
         )
 
         val copyPi = servicePendingIntent(1, ACTION_COPY)
-        val stopPi = servicePendingIntent(2, ACTION_STOP)
+        val qrPi = servicePendingIntent(2, ACTION_QR)
+        val stopPi = servicePendingIntent(3, ACTION_STOP)
 
         val builder = NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_transfer)
@@ -299,6 +304,7 @@ class HttpTransferService : Service() {
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
             .addAction(R.drawable.ic_stat_transfer, "复制地址", copyPi)
+            .addAction(R.drawable.ic_stat_transfer, "二维码", qrPi)
             .addAction(R.drawable.ic_stat_transfer, "停止服务", stopPi)
 
         return builder.build()
@@ -321,6 +327,15 @@ class HttpTransferService : Service() {
         } else {
             startForeground(NOTIFICATION_ID, notification)
         }
+    }
+
+    /** 通知栏点「二维码」：打开互传页并立即弹出地址二维码 */
+    private fun showQrActivity() {
+        val intent = Intent(this, TransferActivity::class.java).apply {
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+            putExtra(TransferActivity.EXTRA_SHOW_QR, true)
+        }
+        startActivity(intent)
     }
 
     private fun copyAddressToClipboard() {
@@ -347,6 +362,7 @@ class HttpTransferService : Service() {
         const val PORT = 8080
         const val ACTION_STOP = "com.toolkit.qrscanner.STOP_TRANSFER"
         const val ACTION_COPY = "com.toolkit.qrscanner.COPY_ADDRESS"
+        const val ACTION_QR = "com.toolkit.qrscanner.SHOW_QR"
         private const val CHANNEL_ID = "transfer_channel"
         private const val NOTIFICATION_ID = 1001
         private const val TAG = "HttpTransferService"

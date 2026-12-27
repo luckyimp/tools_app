@@ -1,6 +1,7 @@
 package com.toolkit.qrscanner
 
 import android.Manifest
+import android.app.AlertDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -10,6 +11,9 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.DocumentsContract
+import android.util.Log
+import android.widget.ImageView
+import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -50,6 +54,7 @@ class TransferActivity : AppCompatActivity() {
 
         binding.toggleButton.setOnClickListener { onToggleClicked() }
         binding.copyAddressButton.setOnClickListener { copyAddress() }
+        binding.qrCodeButton.setOnClickListener { showQrDialog() }
         binding.chooseFolderButton.setOnClickListener { chooseFolder() }
         binding.copyClipboardButton.setOnClickListener { copyClipboardText() }
         binding.readClipboardButton.setOnClickListener { readPhoneClipboard() }
@@ -58,7 +63,21 @@ class TransferActivity : AppCompatActivity() {
         updateFolderStatus()
         observeState()
 
-        if (intent.getStringExtra(EXTRA_FOCUS) == FOCUS_CLIPBOARD) {
+        if (intent.getBooleanExtra(EXTRA_SHOW_QR, false)) {
+            showQrDialog()
+        } else if (intent.getStringExtra(EXTRA_FOCUS) == FOCUS_CLIPBOARD) {
+            binding.rootScroll.post {
+                binding.rootScroll.scrollTo(0, binding.clipboardCard.top)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_SHOW_QR, false)) {
+            showQrDialog()
+        } else if (intent.getStringExtra(EXTRA_FOCUS) == FOCUS_CLIPBOARD) {
             binding.rootScroll.post {
                 binding.rootScroll.scrollTo(0, binding.clipboardCard.top)
             }
@@ -88,6 +107,7 @@ class TransferActivity : AppCompatActivity() {
                         url
                     }
                     binding.copyAddressButton.isEnabled = url.isNotEmpty()
+                    binding.qrCodeButton.isEnabled = url.isNotEmpty()
                 }
             }
         }
@@ -134,6 +154,26 @@ class TransferActivity : AppCompatActivity() {
         if (url.isEmpty()) return
         copyText(url)
         Toast.makeText(this, "访问地址已复制", Toast.LENGTH_SHORT).show()
+    }
+
+    /** 弹出访问地址二维码，方便别人直接扫码打开 */
+    private fun showQrDialog() {
+        val url = TransferState.ip.value
+        if (url.isEmpty()) return
+        val bitmap = try {
+            QrCodeGenerator.generate(url)
+        } catch (e: Exception) {
+            Log.e(TAG, "生成二维码失败", e)
+            Toast.makeText(this, R.string.qr_generate_error, Toast.LENGTH_SHORT).show()
+            return
+        }
+        val view = layoutInflater.inflate(R.layout.dialog_qr, null)
+        view.findViewById<ImageView>(R.id.qrImage).setImageBitmap(bitmap)
+        view.findViewById<TextView>(R.id.qrUrlText).text = url
+        AlertDialog.Builder(this)
+            .setView(view)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
     }
 
     private fun copyClipboardText() {
@@ -213,5 +253,7 @@ class TransferActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_FOCUS = "extra_focus"
         const val FOCUS_CLIPBOARD = "clipboard"
+        const val EXTRA_SHOW_QR = "extra_show_qr"
+        private const val TAG = "TransferActivity"
     }
 }

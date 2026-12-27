@@ -36,6 +36,10 @@
     <string name="start_service">一键开启 HTTP 服务</string>
     <string name="stop_service">关闭 HTTP 服务</string>
     <string name="copy_address">复制地址</string>
+    <string name="show_qr_code">显示二维码</string>
+    <string name="qr_dialog_title">扫码打开互传页面</string>
+    <string name="qr_dialog_tip">用另一台手机的相机或扫码工具扫描</string>
+    <string name="qr_generate_error">生成二维码失败</string>
     <string name="service_tip">仅在你手动开启时运行；关闭 App 或杀掉进程后服务自动停止。地址同时显示在通知栏。</string>
     <string name="folder_title">共享文件夹</string>
     <string name="folder_not_set">尚未选择文件夹，请先授权「下载」目录</string>
